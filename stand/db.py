@@ -33,13 +33,14 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 CREATE TABLE IF NOT EXISTS commands (
     command_id   TEXT PRIMARY KEY,
-    instance_id  TEXT NOT NULL UNIQUE,
+    instance_id  INTEGER NOT NULL UNIQUE,
     intent       TEXT NOT NULL,
     order_id     INTEGER,
     actor_user_id INTEGER,
     actor_role   TEXT,
     status       TEXT NOT NULL,
     error        TEXT,
+    error_code   TEXT,
     payload_json TEXT NOT NULL DEFAULT '{}',
     created_at   TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
@@ -86,8 +87,10 @@ def now() -> str:
     return time.strftime("%Y-%m-%d %H:%M:%S")
 
 
-def new_instance_id() -> str:
-    return f"inst-{uuid.uuid4()}"
+def new_instance_id(conn: sqlite3.Connection) -> int:
+    """instanceId монотонно растёт: фронт требует положительное целое."""
+    row = conn.execute("SELECT COALESCE(MAX(CAST(instance_id AS INTEGER)), 0) AS m FROM commands").fetchone()
+    return int(row["m"]) + 1
 
 
 def user_by_token(conn: sqlite3.Connection, token: str) -> Optional[sqlite3.Row]:

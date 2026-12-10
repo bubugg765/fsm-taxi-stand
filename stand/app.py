@@ -46,28 +46,30 @@ def _auth(authorization: Optional[str]) -> Dict[str, Any]:
 
 # ---------------------------------------------------------------- execution
 
-def _execute(instance_id: str, intent: str, action: str, order_id: int, actor: Dict[str, Any], payload: Dict[str, Any]) -> None:
+def _execute(instance_id: int, intent: str, action: str, order_id: int, actor: Dict[str, Any], payload: Dict[str, Any]) -> None:
     with db.connect() as conn:
         conn.execute("UPDATE commands SET status='PROCESSING', updated_at=? WHERE instance_id=?", (db.now(), instance_id))
         order = db.get_order(conn, order_id)
         if order is None:
-            conn.execute("UPDATE commands SET status='FAILED', error='order not found', updated_at=? WHERE instance_id=?", (db.now(), instance_id))
+            conn.execute("UPDATE commands SET status='FAILED', error='order not found', error_code='FSM_ORDER_NOT_FOUND', updated_at=? WHERE instance_id=?", (db.now(), instance_id))
             return
         if order["core_order_id"] is None:
-            conn.execute("UPDATE commands SET status='FAILED', error='order has no core mapping', updated_at=? WHERE instance_id=?", (db.now(), instance_id))
+            conn.execute("UPDATE commands SET status='FAILED', error='order has no core mapping', error_code='FSM_ORDER_NO_CORE_MAPPING', updated_at=? WHERE instance_id=?", (db.now(), instance_id))
             return
         state = order["state"]
         tr = graph.find(action, state)
         if tr is None:
             reason = f"No transition for {action} from {state}"
+            code = "FSM_COMMAND_NO_TRANSITION"
             db.log_error(conn, order_id=order_id, action=action, reason=reason, user_id=actor["id"])
-            conn.execute("UPDATE commands SET status='FAILED', error=?, updated_at=? WHERE instance_id=?", (reason, db.now(), instance_id))
+            conn.execute("UPDATE commands SET status='FAILED', error=?, error_code=?, updated_at=? WHERE instance_id=?", (reason, code, db.now(), instance_id))
             return
         if tr.guard:
             reason = graph.guard(tr.guard, state)
             if reason:
+                code = "FSM_COMMAND_GUARD_REJECTED"
                 db.log_error(conn, order_id=order_id, action=action, reason=reason, user_id=actor["id"])
-                conn.execute("UPDATE commands SET status='FAILED', error=?, updated_at=? WHERE instance_id=?", (reason, db.now(), instance_id))
+                conn.execute("UPDATE commands SET status='FAILED', error=?, error_code=?, updated_at=? WHERE instance_id=?", (reason, code, db.now(), instance_id))
                 return
 
     b_id = order["core_order_id"]
@@ -92,7 +94,8 @@ def _execute(instance_id: str, intent: str, action: str, order_id: int, actor: D
     except core.CoreError as exc:
         with db.connect() as conn:
             db.log_error(conn, order_id=order_id, action=action, reason=str(exc), user_id=actor["id"])
-            conn.execute("UPDATE commands SET status='FAILED', error=?, updated_at=? WHERE instance_id=?", (str(exc), db.now(), instance_id))
+            code = "FSM_COMMAND_CORE_ERROR"
+            conn.execute("UPDATE commands SET status='FAILED', error=?, error_code=?, updated_at=? WHERE instance_id=?", (str(exc), code, db.now(), instance_id))
         return
 
     with db.connect() as conn:
@@ -129,7 +132,7 @@ def post_command(
                 content={"accepted": False, "duplicate": True, "instanceId": existing["instance_id"],
                          "status": existing["status"], "intent": existing["intent"]},
             )
-        instance_id = db.new_instance_id()
+        instance_id = db.new_instance_id(conn)
         conn.execute(
             """INSERT INTO commands (command_id, instance_id, intent, order_id, actor_user_id, actor_role, status, payload_json)
                VALUES (?,?,?,?,?,?,?,?)""",
@@ -144,13 +147,19 @@ def post_command(
 
 
 @app.get("/api/commands/{instance_id}")
-def get_command(instance_id: str, authorization: Optional[str] = Header(None)) -> Dict[str, Any]:
+def get_command(instance_id: int, authorization: Optional[str] = Header(None)) -> Dict[str, Any]:
     _auth(authorization)
     with db.connect() as conn:
         row = conn.execute("SELECT * FROM commands WHERE instance_id=?", (instance_id,)).fetchone()
     if row is None:
         raise HTTPException(404, {"code": "FSM_INSTANCE_NOT_FOUND"})
-    return {"instanceId": row["instance_id"], "intent": row["intent"], "status": row["status"], "error": row["error"]}
+    return {
+        "instanceId": row["instance_id"],
+        "intent": row["intent"],
+        "status": row["status"],
+        "errorCode": row["error_code"],
+        "errorMessage": row["error"],
+    }
 
 
 # ---------------------------------------------------------------- snapshots
@@ -186,7 +195,26 @@ def snapshot_driver(user_id: int, authorization: Optional[str] = Header(None)) -
         rows = conn.execute(
             "SELECT * FROM orders WHERE state NOT IN ('order_completed','order_cancelled','order_expired','ride_interrupted')"
         ).fetchall()
-        return {"schemaVersion": "1.0", "driverUserId": actor["id"], "orders": [_snapshot(conn, r) for r in rows]}
+        cards = [
+            {"orderId": r["id"], "state": r["state"], "coreOrderId": r["core_order_id"],
+             "updatedAt": r["updated_at"]}
+            for r in rows
+        ]
+        active = [c for c in cards if c["state"] in (graph.S.IN_RIDE, graph.S.DRIVER_ARRIVED)]
+        ready = [c for c in cards if c not in active]
+        return {
+            "schemaVersion": "1.0",
+            "driverUserId": str(actor["id"]),
+            "driver": {
+                "user": {"id": actor["id"], "role": actor["role"]},
+                "readyOrders": ready,
+                "activeOrders": active,
+                "historyOrders": [],
+                "currentTrip": active[0] if active else None,
+            },
+            "availableActions": sorted({a for c in cards for a in graph.available_actions(c["state"])}),
+            "updatedAt": db.now(),
+        }
 
 
 # ---------------------------------------------------------------- helpers for the stand

@@ -75,13 +75,16 @@ TRANSITIONS: Tuple[Tr, ...] = (
     Tr(A.INTERRUPT_RIDE, S.IN_RIDE, S.INTERRUPTED),
 )
 
-# Intent — серверное имя из TASK-FE-003 (5), роль, действие графа.
-# cancel_requested у водителя запрещён ролью на сервере (403), здесь так же.
+# Intent — ровно те строки, что отправляет фронт (`DriverMapGateway.serverIntentFor`):
+# lifecycle-действия уходят под собственным именем, Cancel — как `cancel_requested`.
+# Водительская отмена ролью запрещена (403), у пассажира `cancel_requested` — своя.
 INTENTS: Dict[str, Dict[str, object]] = {
-    "driver_arrived": {"action": A.ARRIVE, "role": "driver", "payload": ()},
-    "ride_started": {"action": A.START, "role": "driver", "payload": ("boardingCode",)},
-    "ride_finished": {"action": A.FINISH, "role": "driver", "payload": ()},
+    "driver.order.arrive": {"action": A.ARRIVE, "role": "driver", "payload": ()},
+    "driver.order.start": {"action": A.START, "role": "driver", "payload": ()},
+    "driver.order.confirm_boarding": {"action": A.START, "role": "driver", "payload": ("boardingCode",)},
+    "driver.order.finish": {"action": A.FINISH, "role": "driver", "payload": ()},
     "cancel_requested": {"action": A.CANCEL, "role": "passenger", "payload": ("reason",)},
+    "driver.order.cancel": {"action": A.CANCEL, "role": "driver", "payload": ("reason",)},
     "publish_vote": {"action": A.PUBLISH_VOTE, "role": "passenger", "payload": ()},
     "select_candidate": {"action": A.SELECT_CANDIDATE, "role": "passenger", "payload": ("driverUserId",)},
     "publish_offer": {"action": A.PUBLISH_OFFER, "role": "passenger", "payload": ()},

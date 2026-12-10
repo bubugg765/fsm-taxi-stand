@@ -20,16 +20,20 @@ Content-Type: application/json
   "schemaVersion": "1.0",
   "commandId": "cmd-<uuid>",
   "correlationId": "corr-<uuid>",
-  "intent": "ride_started",
+  "intent": "driver.order.confirm_boarding",
   "payload": {"boardingCode": "3"}
 }
 ```
+
+Intent'ы — как их шлёт клиент: `driver.order.arrive`, `driver.order.start`,
+`driver.order.confirm_boarding`, `driver.order.finish`, `cancel_requested`
+(пассажир); `driver.order.cancel` принимается и от водителя.
 
 Ответы:
 
 | код | тело | смысл |
 |---|---|---|
-| 202 | `{accepted:true, duplicate:false, instanceId, status:"PENDING", intent}` | новое исполнение |
+| 202 | `{accepted:true, duplicate:false, instanceId (целое), status:"PENDING", intent}` | новое исполнение |
 | 200 | `{accepted:false, duplicate:true, instanceId, status, intent}` | повтор по тому же ключу, второй раз не исполняется |
 | 401 | `{code:"FSM_UNAUTHORIZED"}` | нет или неизвестен токен |
 | 403 | `{code:"FSM_COMMAND_FORBIDDEN", message:"Role cannot execute intent ..."}` | intent не для этой роли |
@@ -40,7 +44,7 @@ Content-Type: application/json
 ## GET /api/commands/{instanceId}
 
 ```json
-{"instanceId": "...", "intent": "ride_started", "status": "COMPLETED", "error": null}
+{"instanceId": 12, "intent": "driver.order.start", "status": "COMPLETED", "errorCode": null, "errorMessage": null}
 ```
 
 Статусы: `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`, `TIMEOUT`, `CANCELLED`.

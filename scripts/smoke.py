@@ -84,44 +84,52 @@ def run(order_id: int, intent: str, token: str, payload=None, key=None, expect_s
     assert r.status_code in (200, 202), r.text
     st = wait(r.json()["instanceId"])
     if st == "FAILED":
-        print("   error:", cl.get(f"/api/commands/{r.json()['instanceId']}", headers=H(token)).json().get("error"), "| order", order_id, "| state", state(order_id))
+        print("   error:", cl.get(f"/api/commands/{r.json()['instanceId']}", headers=H(token)).json().get("errorCode"), "| order", order_id, "| state", state(order_id))
     if expect_status:
         check(f"{intent}: status {expect_status}", st == expect_status)
     return st
 
 
 o = new_order()
-check("создание: 202", cmd(o, "driver_arrived", DRIVER).status_code == 202)
+check("создание: 202", cmd(o, "driver.order.arrive", DRIVER).status_code == 202)
 o = new_order()
 
-check("роль: пассажир не жмёт driver_arrived", cmd(o, "driver_arrived", PASSENGER).status_code == 403)
+check("роль: пассажир не жмёт driver.order.arrive", cmd(o, "driver.order.arrive", PASSENGER).status_code == 403)
 check("чужой intent: 422", cmd(o, "нет_такого", DRIVER).status_code == 422)
-check("без токена: 401", cl.post("/api/commands/taxi/order/1", json={"intent": "ride_finished"}).status_code == 401)
+check("без токена: 401", cl.post("/api/commands/taxi/order/1", json={"intent": "driver.order.finish"}).status_code == 401)
 
 run(o, "publish_vote", PASSENGER)
 check("состояние после publish_vote", state(o) == "order_vote_waiting_candidates")
 run(o, "select_candidate", PASSENGER, {"driverUserId": 7})
 check("состояние после select_candidate", state(o) == "order_vote_driver_assigned")
 
-i = cmd(o, "driver_arrived", DRIVER, key="dup-1").json()
-r2 = cmd(o, "driver_arrived", DRIVER, key="dup-1")
+i = cmd(o, "driver.order.arrive", DRIVER, key="dup-1").json()
+r2 = cmd(o, "driver.order.arrive", DRIVER, key="dup-1")
 check("дубль: 200/duplicate", r2.status_code == 200 and r2.json()["duplicate"] is True)
 check("дубль: тот же instanceId", r2.json()["instanceId"] == i["instanceId"])
 
-run(o, "driver_arrived", DRIVER)
+run(o, "driver.order.arrive", DRIVER)
 check("состояние после arrive", state(o) == "order_driver_arrived")
-run(o, "ride_started", DRIVER, {"boardingCode": "3"})
+run(o, "driver.order.confirm_boarding", DRIVER, {"boardingCode": "3"})
 check("состояние после start", state(o) == "order_in_ride")
 
 check("негатив: отмена в поездке", run(o, "cancel_requested", PASSENGER, {"reason": "x"}) == "FAILED")
 check("состояние не сдвинулось", state(o) == "order_in_ride")
 
-run(o, "ride_finished", DRIVER)
+run(o, "driver.order.finish", DRIVER)
 check("состояние после finish", state(o) == "order_completed")
 
 o2 = new_order()
-check("негатив: finish из order_created", run(o2, "ride_finished", DRIVER) == "FAILED")
-check("негатив: start без arrive", run(o2, "ride_started", DRIVER) == "FAILED")
+def failed_with_code(order_id: int, intent: str) -> tuple[str, str | None]:
+    r = cmd(order_id, intent, DRIVER)
+    st = wait(r.json()["instanceId"])
+    code = cl.get(f"/api/commands/{r.json()['instanceId']}", headers=H(DRIVER)).json().get("errorCode")
+    return st, code
+
+
+check("негатив: finish из order_created", failed_with_code(o2, "driver.order.finish")[0] == "FAILED")
+check("FAILED несёт errorCode", bool(failed_with_code(o2, "driver.order.finish")[1]))
+check("негатив: start без arrive", run(o2, "driver.order.confirm_boarding", DRIVER) == "FAILED")
 run(o2, "cancel_requested", PASSENGER, {"reason": "передумал"})
 check("отмена из order_created", state(o2) == "order_cancelled")
 
