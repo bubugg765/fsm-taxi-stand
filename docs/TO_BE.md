@@ -66,7 +66,7 @@ Core (PHP) остаётся единственным хранилищем зак
 | сущность | объект домена, по которому идут команды и снапшоты, здесь `order` и `driver` |
 | `entity id` | идентификатор сущности в core, `b_id` для заказа |
 | состояние | значение из графа, `order_created`, `order_in_ride` и т.д. |
-| терминальное состояние | из него нет переходов: `order_completed`, `order_cancelled`, `order_interrupted`, `order_expired`, `order_vote_no_show` |
+| терминальное состояние | из него нет переходов: `order_completed`, `order_cancelled`, `ride_interrupted`, `order_expired`, `order_vote_no_show` |
 | переход | правило «из состояния A по действию в состояние B при выполненном guard'е» |
 | действие (`action`) | единица изменения состояния в графе, `order_arrive` |
 | intent | внешнее имя команды, приходит в HTTP и переводится в действие |
