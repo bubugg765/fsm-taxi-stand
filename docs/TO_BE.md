@@ -117,7 +117,7 @@ payload. Платформа читает каталог и валидирует 
 Должно быть: два перехода `order_start` (старт по кнопке) и
 `order_confirm_boarding` (старт по коду), второй с обязательным
 `payload.boardingCode` и guard'ом `can_confirm_boarding`, сверяющим код с
-`b_driver_code`. Ошибка сверки отдельный код `FSM_BOARDING_CODE_MISMATCH`,
+`b_driver_code`. Ошибка сверки отдельный код `FSM_COMMAND_BOARDING_CODE_MISMATCH`,
 не общий отказ guard'а.
 
 Если решим, что код остаётся атрибутом core и графу не нужен, тогда

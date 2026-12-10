@@ -53,15 +53,17 @@
 
 | intent | действие | роль |
 |---|---|---|
-| `driver_arrived` | `order_arrive` | driver |
-| `ride_started` | `order_start` | driver |
-| `ride_finished` | `order_finish` | driver |
+| `driver.order.arrive` | `order_arrive` | driver |
+| `driver.order.start` | `order_start` | driver |
+| `driver.order.confirm_boarding` | `order_start` | driver |
+| `driver.order.finish` | `order_finish` | driver |
+| `driver.order.cancel` | `order_cancel_by_client` | driver |
 | `cancel_requested` | `order_cancel_by_client` | passenger |
 | `publish_vote` | `order_publish_vote` | passenger |
 | `select_candidate` | `order_select_candidate` | passenger |
 | `publish_offer` | `order_publish_offer` | passenger |
 
-Фронт (`DriverMapGateway`) зовёт только первые четыре; остальные нужны тестам,
+Фронт (`DriverMapGateway`) зовёт только `driver.order.*`; остальные нужны тестам,
 чтобы доводить заказ до нужного состояния без ручных SQL.
 
 Отмена клиентом доступна из шести состояний, поэтому одна проверка «отмена из

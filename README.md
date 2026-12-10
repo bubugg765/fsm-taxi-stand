@@ -42,7 +42,7 @@ python -m uvicorn stand.app:app --port 8101
 ## Проверка
 
 ```bash
-.venv/Scripts/python scripts/smoke.py      # 17 проверок, core замокан: 17 PASS
+.venv/Scripts/python scripts/smoke.py      # 18 проверок, core замокан: 18 PASS
 .venv/Scripts/python scripts/gen_paths.py  # пути из графа: 47 путей, 135 негативов
 ```
 
@@ -54,8 +54,8 @@ created → waiting → assigned → arrived → in_ride → completed, отме
 
 ## Ограничения стенда
 
-- водительскую отмену через Command API не проверить: `cancel_requested` от роли
-  driver даёт 403, отмена водителя остаётся на legacy `cancelDrive`;
+- водительская отмена через Command API проверяется только отдельным стендовым
+  интентом `driver.order.cancel`; пассажирским `cancel_requested` водитель получает 403;
 - GPS-охрана финиша живёт в core, стенд её не эмулирует;
 - `TIMEOUT` ставится по времени, класс «сервер не ответил» не разведён;
 - токены — плоские строки в SQLite, без подписи и срока.
