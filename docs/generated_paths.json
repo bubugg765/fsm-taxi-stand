@@ -1,0 +1,2641 @@
+{
+  "start": "order_created",
+  "terminal": [
+    "order_cancelled",
+    "order_completed",
+    "order_expired",
+    "order_vote_no_show",
+    "ride_interrupted"
+  ],
+  "paths": [
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_no_show",
+          "to": "order_vote_no_show",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_no_show",
+          "to": "order_vote_no_show",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_finish",
+          "to": "order_completed",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_interrupt_ride",
+          "to": "ride_interrupted",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_no_show",
+          "to": "order_vote_no_show",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_finish",
+          "to": "order_completed",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_interrupt_ride",
+          "to": "ride_interrupted",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_no_show",
+          "to": "order_vote_no_show",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_finish",
+          "to": "order_completed",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_interrupt_ride",
+          "to": "ride_interrupted",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_release_candidate",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_no_show",
+          "to": "order_vote_no_show",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_finish",
+          "to": "order_completed",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_interrupt_ride",
+          "to": "ride_interrupted",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_select_candidate",
+          "to": "order_vote_driver_assigned",
+          "guard": "can_select_candidate"
+        },
+        {
+          "state": "order_vote_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_vote",
+          "to": "order_vote_waiting_candidates",
+          "guard": null
+        },
+        {
+          "state": "order_vote_waiting_candidates",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_assign_direct",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_finish",
+          "to": "order_completed",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_assign_direct",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_interrupt_ride",
+          "to": "ride_interrupted",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_assign_direct",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_assign_direct",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_offer",
+          "to": "order_offer_waiting",
+          "guard": null
+        },
+        {
+          "state": "order_offer_waiting",
+          "action": "order_select_offer",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_finish",
+          "to": "order_completed",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_offer",
+          "to": "order_offer_waiting",
+          "guard": null
+        },
+        {
+          "state": "order_offer_waiting",
+          "action": "order_select_offer",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_start",
+          "to": "order_in_ride",
+          "guard": "can_start_ride"
+        },
+        {
+          "state": "order_in_ride",
+          "action": "order_interrupt_ride",
+          "to": "ride_interrupted",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_offer",
+          "to": "order_offer_waiting",
+          "guard": null
+        },
+        {
+          "state": "order_offer_waiting",
+          "action": "order_select_offer",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_arrive",
+          "to": "order_driver_arrived",
+          "guard": null
+        },
+        {
+          "state": "order_driver_arrived",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_offer",
+          "to": "order_offer_waiting",
+          "guard": null
+        },
+        {
+          "state": "order_offer_waiting",
+          "action": "order_select_offer",
+          "to": "order_driver_assigned",
+          "guard": null
+        },
+        {
+          "state": "order_driver_assigned",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_offer",
+          "to": "order_offer_waiting",
+          "guard": null
+        },
+        {
+          "state": "order_offer_waiting",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_publish_offer",
+          "to": "order_offer_waiting",
+          "guard": null
+        },
+        {
+          "state": "order_offer_waiting",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_cancel_by_client",
+          "to": "order_cancelled",
+          "guard": "can_cancel_order"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "state": "order_created",
+          "action": "order_expire",
+          "to": "order_expired",
+          "guard": null
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "state": "order_created",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_created",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_waiting_candidates",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_driver_assigned",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_cancel_by_client",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_vote_no_show",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_assigned",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_driver_arrived",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_cancel_by_client",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_in_ride",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_cancel_by_client",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_completed",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_cancel_by_client",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_cancelled",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_cancel_by_client",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_expired",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_cancel_by_client",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_expire",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_select_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "ride_interrupted",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_arrive",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_assign_direct",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_finish",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_interrupt_ride",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_no_show",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_publish_offer",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_publish_vote",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_release_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_select_candidate",
+      "expect": "FAILED: no transition"
+    },
+    {
+      "state": "order_offer_waiting",
+      "action": "order_start",
+      "expect": "FAILED: no transition"
+    }
+  ]
+}
