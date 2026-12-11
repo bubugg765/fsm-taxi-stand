@@ -39,6 +39,21 @@ python -m uvicorn stand.app:app --port 8101
 | `COMMAND_TIMEOUT_S` | `30` | таймаут исполнения команды |
 | `STAND_DB` | `stand.db` | файл SQLite |
 
+### Тестовый заказ за одну команду
+
+```bash
+.venv/Scripts/python scripts/new_test_order.py          # создать заказ в core и напечатать curl
+.venv/Scripts/python scripts/new_test_order.py --run    # создать и прогнать весь сценарий
+.venv/Scripts/python scripts/new_test_order.py 6218     # привязать существующий b_id
+```
+
+Скрипт регистрирует в core клиента и водителя, создаёт заказ через `api/v1/drive`
+(дата подачи в формате core `…+03:00`, оплата наличными) и связывает его с заказом стенда.
+`scripts/link_order.py <b_id>` — только привязка уже существующего заказа.
+
+Действия идут в `POST /api/v1/drive/{b_id}`; ответ core отдаёт без `data`, состояние
+стенда ведётся по своему графу (`stand/graph.py`).
+
 ## Проверка
 
 ```bash

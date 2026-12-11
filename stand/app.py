@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import uuid
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 
 from fastapi import BackgroundTasks, Body, FastAPI, Header, HTTPException, Request
@@ -221,21 +222,48 @@ def snapshot_driver(user_id: int, authorization: Optional[str] = Header(None)) -
 
 @app.post("/stand/order")
 def create_order(payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
-    """Создать заказ в core ровно формой фронта и зарегистрировать mapping."""
-    form = payload.get("form") or {}
-    body = core.create_order(form) if form else {}
-    data = body.get("data") or {}
-    core_order_id = data.get("b_id") or data.get("id")
+    """Привязать заказ core (`b_id`) или создать новый заказ в core и привязать.
+
+    Новый заказ: {"minutes": 60} — через сколько минут подача; адреса по умолчанию.
+    """
+    body: Dict[str, Any] = {}
+    core_order_id = payload.get("b_id")
+    if not core_order_id:
+        client = core.register_user(1)
+        with db.connect() as conn:
+            db.upsert_user(conn, role="passenger", phone=client["phone"],
+                           core_u_id=client["u_id"], token=client["token"],
+                           u_hash=client["u_hash"])
+            client_id = conn.execute("SELECT id FROM users WHERE phone=?", (client["phone"],)).fetchone()[0]
+        form = dict(payload.get("form") or {})
+        form.setdefault("b_start_address", payload.get("start") or "Тест, старт")
+        form.setdefault("b_start_latitude", "55.75")
+        form.setdefault("b_start_longitude", "37.61")
+        form.setdefault("b_destination_address", payload.get("dest") or "Тест, финиш")
+        if not form.get("b_start_datetime"):
+            tz = timezone(timedelta(hours=3))
+            when = datetime.now(tz) + timedelta(minutes=int(payload.get("minutes") or 60))
+            form["b_start_datetime"] = when.strftime("%Y-%m-%d %H:%M:%S+03:00")
+        body = core.create_order(form, token=client["token"], u_hash=client["u_hash"], u_id=client["u_id"])
+        core_order_id = (body.get("data") or {}).get("b_id")
+        if not core_order_id:
+            raise HTTPException(502, {"message": f"core не создал заказ: {body}"})
     with db.connect() as conn:
-        order_id = db.create_order(conn, core_order_id=int(core_order_id) if core_order_id else None,
-                                   b_state=int(data.get("b_state")) if data.get("b_state") else None)
-    return {"orderId": order_id, "coreOrderId": core_order_id, "core": body}
+        order_id = db.create_order(conn, core_order_id=int(core_order_id), b_state=None)
+    return {"orderId": order_id, "coreOrderId": int(core_order_id), "clientId": locals().get("client_id"), "core": body}
 
 
 @app.post("/stand/user")
 def create_user(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
     """Зарегистрировать локального пользователя стенда (роль + токен)."""
     role = payload.get("role", "driver")
+    if not payload.get("local"):
+        core_user = core.register_user(2 if role == "driver" else 1)
+        with db.connect() as conn:
+            db.upsert_user(conn, role=role, phone=core_user["phone"], core_u_id=core_user["u_id"],
+                           token=core_user["token"], u_hash=core_user["u_hash"])
+        return {"role": role, "phone": core_user["phone"], "token": core_user["token"],
+                "coreUserId": core_user["u_id"]}
     phone = payload.get("phone") or f"+79{uuid.uuid4().int % 10**9:09d}"
     core_u_id = payload.get("coreUserId")
     token = payload.get("token") or f"tok-{uuid.uuid4()}"

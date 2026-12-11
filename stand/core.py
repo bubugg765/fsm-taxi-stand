@@ -10,9 +10,12 @@ import json
 import os
 from typing import Any, Dict, Optional
 
+import uuid
+
 import requests
 
 CORE_API_URL = os.environ.get("CORE_API_URL", "https://ibronevik.ru/taxi/c/0").rstrip("/")
+API_URL = f"{CORE_API_URL}/api/v1"
 CORE_TIMEOUT = float(os.environ.get("CORE_TIMEOUT", "15"))
 
 
@@ -21,7 +24,11 @@ class CoreError(RuntimeError):
 
 
 def _post(path: str, form: Dict[str, Any]) -> Dict[str, Any]:
+    # core отдаёт JSON только с завершающим слешем, иначе 302 на HTML-страницу
     url = f"{CORE_API_URL}{path}"
+    if not url.endswith("/"):
+        url += "/"
+    print("CORE POST", url, flush=True)
     resp = requests.post(url, data=form, timeout=CORE_TIMEOUT)
     try:
         body = resp.json()
@@ -35,11 +42,29 @@ def _post(path: str, form: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def drive_action(b_id: int, form: Dict[str, Any]) -> Dict[str, Any]:
-    return _post(f"/drive/get/{b_id}", form)
+    return _post(f"/api/v1/drive/{b_id}", form)
 
 
-def create_order(form: Dict[str, Any]) -> Dict[str, Any]:
-    return _post("/drive", form)
+def register_user(role: int = 1) -> Dict[str, Any]:
+    """Зарегистрировать пользователя в core и вернуть токен/u_hash."""
+    phone = f"+79{uuid.uuid4().int % 10**9:09d}"
+    body = _post("/api/v1/register/", {
+        "u_name": f"stand{role}", "u_phone": phone,
+        "password": str(uuid.uuid4())[:12], "u_role": str(role), "st": "1",
+    })
+    data = body.get("data") or {}
+    if not data.get("token"):
+        raise CoreError(f"core не вернул токен: {body}")
+    return {"u_id": int(data["u_id"]), "token": data["token"], "u_hash": data["u_hash"], "phone": phone}
+
+
+def create_order(form: Dict[str, Any], *, token: str, u_hash: str, u_id: int) -> Dict[str, Any]:
+    """Создать заказ в core. form — поля b_*; дата приходит уже в формате core."""
+    body = dict(form)
+    body.setdefault("b_payment_way", "1")
+    return _post("/api/v1/drive", {
+        "token": token, "u_hash": u_hash, "u_id": str(u_id), "data": json.dumps(body, ensure_ascii=False),
+    })
 
 
 def set_arrive_state(b_id: int, token: str, u_hash: str) -> Dict[str, Any]:
