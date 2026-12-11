@@ -1,0 +1,7 @@
+заказ стенда 16 = core 6224
+клиент публикует голосование: COMPLETED | core {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} -> {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} | стенд order_vote_waiting_candidates
+клиент выбирает водителя: COMPLETED | core {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} -> {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} | стенд order_vote_driver_assigned
+водитель подъехал: COMPLETED | core {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} -> {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} | стенд order_driver_arrived
+посадка: COMPLETED | core {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} -> {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} | стенд order_in_ride
+завершение: COMPLETED | core {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} -> {'b_state': '1', 'b_confirm_state': 1, 'c_state': None, 'b_driver_code': None, 'b_performer': None} | стенд order_completed
+ИТОГ: ok

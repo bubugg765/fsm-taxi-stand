@@ -59,6 +59,7 @@ python -m uvicorn stand.app:app --port 8101
 ```bash
 .venv/Scripts/python scripts/smoke.py      # 18 проверок, core замокан: 18 PASS
 .venv/Scripts/python scripts/gen_paths.py  # пути из графа: 47 путей, 135 негативов
+.venv/Scripts/python scripts/core_state_check.py  # цикл с чтением состояния в core
 ```
 
 Смоук покрывает 202 на новой команде, 200 duplicate на повторе ключа, 403 на
@@ -68,6 +69,8 @@ created → waiting → assigned → arrived → in_ride → completed, отме
 состояние не сдвинулось).
 
 ## Ограничения стенда
+
+Отчёт по проверке против живого core (что доказано, что нет): `reports/core-state-2026-12-11.md`.
 
 - водительская отмена через Command API проверяется только отдельным стендовым
   интентом `driver.order.cancel`; пассажирским `cancel_requested` водитель получает 403;

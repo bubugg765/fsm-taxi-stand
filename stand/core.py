@@ -45,8 +45,10 @@ def drive_action(b_id: int, form: Dict[str, Any]) -> Dict[str, Any]:
     return _post(f"/api/v1/drive/{b_id}", form)
 
 
-def register_user(role: int = 1) -> Dict[str, Any]:
+def register_user(role: int | str = 1) -> Dict[str, Any]:
     """Зарегистрировать пользователя в core и вернуть токен/u_hash."""
+    role = {"passenger": 1, "client": 1, "driver": 2}.get(str(role), role)
+    role = int(role)
     phone = f"+79{uuid.uuid4().int % 10**9:09d}"
     body = _post("/api/v1/register/", {
         "u_name": f"stand{role}", "u_phone": phone,
