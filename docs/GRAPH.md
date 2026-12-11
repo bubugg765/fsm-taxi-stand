@@ -63,7 +63,7 @@
 | `select_candidate` | `order_select_candidate` | passenger |
 | `publish_offer` | `order_publish_offer` | passenger |
 
-Фронт (`DriverMapGateway`) зовёт только `driver.order.*`; остальные нужны тестам,
+Фронт (`DriverMapGateway`) зовёт `driver.order.*` и `cancel_requested`; остальные нужны тестам,
 чтобы доводить заказ до нужного состояния без ручных SQL.
 
 Отмена клиентом доступна из шести состояний, поэтому одна проверка «отмена из
